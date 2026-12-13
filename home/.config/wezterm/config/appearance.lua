@@ -4,7 +4,7 @@ function M.setup(config)
     config.color_scheme = "rose-pine-moon"
 
     config.window_background_opacity = 0.8
-    config.window_decorations = "NONE"
+    config.window_decorations = "RESIZE"
 
     config.hide_tab_bar_if_only_one_tab = true
     config.use_fancy_tab_bar = false
