@@ -8,9 +8,11 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    herdr.url = "github:herdrdev/herdr/v0.8.2";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = { self, nixpkgs, home-manager, herdr, ... }:
   {
     homeConfigurations.ideapad =
       home-manager.lib.homeManagerConfiguration {
@@ -18,6 +20,8 @@
           system = "x86_64-linux";
           config.allowUnfree = true;
         };
+
+        extraSpecialArgs = { inherit herdr; };
 
         modules = [
           ./hosts/ideapad/home.nix

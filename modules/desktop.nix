@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   # Flip GNOME's Do Not Disturb. `show-banners` is what the DND switch in the

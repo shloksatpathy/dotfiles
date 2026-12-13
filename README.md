@@ -29,10 +29,13 @@ modules/                 # home-manager modules
   programs/              # per-program modules
     git.nix, starship.nix, fzf.nix, zoxide.nix   # enabled via home-manager
     neovim.nix, wezterm.nix                      # symlink configs from home/.config
+    herdr.nix                                    # installs herdr, symlinks its config
 home/.config/            # raw config files symlinked into ~/.config
   nvim/                  # init.lua, lua/config/*, lua/plugins/*
   wezterm/               # wezterm.lua, config/*
+  herdr/                 # config.toml
 wallpapers/              # wallpaper.jpg, used for the desktop and lock screen
+bootstrap.sh             # fresh-machine setup
 Makefile                 # switch, update and check targets
 .github/workflows/       # CI: builds the Home Manager config on every push to main
 PLAN.md                  # roadmap
@@ -187,7 +190,7 @@ Plugins live in `home/.config/nvim/lua/plugins/`, one file per concern. Leader i
 | `format.lua` | conform.nvim, formats on save; `<leader>cf` formats manually |
 | `ui.lua` | oil.nvim (`-`), gitsigns, lualine, which-key |
 
-Language servers and formatters come from Nix (`modules/packages.nix`), not Mason. The config directory is a read-only Nix store symlink, so `lazy-lock.json` is kept in `~/.local/share/nvim/` instead. Flakes only see git-tracked files, so `git add` new config files before running `home-manager switch`.
+Language servers and formatters come from Nix (`modules/packages.nix`), not Mason. Plugin versions are pinned in `home/.config/nvim/lazy-lock.json`; commit it after `:Lazy update`. The config directory is a read-only Nix store symlink, so lazy.nvim writes to the copy in the repo. Flakes only see git-tracked files, so `git add` new config files before running `home-manager switch`.
 
 ## Desktop shortcuts
 
@@ -205,18 +208,18 @@ Put the image at `wallpapers/wallpaper.jpg` (and `git add` it). `modules/desktop
 
 ## Usage
 
-Prerequisites: Nix installed with flakes enabled.
+On a fresh Ubuntu 24.04 install, as the user `shlok`:
 
 ```sh
-git clone git@github.com:shloksatpathy/dotfiles.git ~/dotfiles
+sudo apt-get install -y git
+git clone https://github.com/shloksatpathy/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-
-# first run (home-manager not yet installed)
-nix run home-manager/release-26.05 -- switch --flake .#ideapad
-
-# subsequent runs
-home-manager switch --flake .#ideapad
+./bootstrap.sh
 ```
+
+`bootstrap.sh` installs Nix, WezTerm and zsh, applies the config, makes zsh the login shell and installs stable Rust. Log out and back in afterwards.
+
+The clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there. The username is set in `hosts/ideapad/home.nix`.
 
 After the first run, the `Makefile` covers the usual commands:
 
@@ -228,8 +231,9 @@ make check    # build the config without activating it
 
 ## Notes
 
-- WezTerm itself isn't installed by this flake. Only its config is managed here.
-- herdr handles terminal multiplexing. It's installed separately with `nix profile` from its own flake, and its config in `~/.config/herdr/` isn't managed here.
+- WezTerm (nightly) is installed from its apt repository by `bootstrap.sh`, not by the flake.
+- herdr handles terminal multiplexing. The flake pins its version, and `~/.config/herdr/config.toml` is read-only; edit `home/.config/herdr/config.toml` instead.
+- Not replicated: SSH keys, `gh` login and npm global packages.
 
 ## Status
 

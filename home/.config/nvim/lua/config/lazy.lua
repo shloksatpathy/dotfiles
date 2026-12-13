@@ -14,6 +14,6 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("plugins", {
-  -- the config dir is a read-only Nix store symlink, so keep the lockfile in data
-  lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
+  -- the config dir is a read-only Nix store symlink, so write to the repo copy
+  lockfile = vim.fn.expand("~/dotfiles/home/.config/nvim/lazy-lock.json"),
 })
