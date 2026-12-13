@@ -55,6 +55,9 @@ Set-ItemProperty $personalize SystemUsesLightTheme 0
 # Clean desktop and taskbar
 $explorer = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer"
 Set-ItemProperty "$explorer\Advanced" HideIcons 1
+# Hide the Recycle Bin on its own too, which survives "Show desktop icons" being turned back on
+if (-not (Test-Path "$explorer\HideDesktopIcons\NewStartPanel")) { New-Item "$explorer\HideDesktopIcons\NewStartPanel" -Force | Out-Null }
+Set-ItemProperty "$explorer\HideDesktopIcons\NewStartPanel" "{645FF040-5081-101B-9F08-00AA002F954E}" 1
 Set-ItemProperty "$explorer\Advanced" ShowTaskViewButton 0
 Set-ItemProperty "$explorer\Advanced" TaskbarAl 1
 Set-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Search" SearchboxTaskbarMode 0
