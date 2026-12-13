@@ -18,7 +18,6 @@ return {
             formatters_by_ft = {
                 lua = { "stylua" },
                 python = { "ruff_format" },
-                nix = { "nixfmt" },
                 c = { "clang-format" },
                 cpp = { "clang-format" },
             },

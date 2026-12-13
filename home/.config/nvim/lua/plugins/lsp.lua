@@ -1,4 +1,4 @@
--- Language servers come from Nix (modules/packages.nix), not Mason.
+-- Language servers come from Scoop and npm (install.ps1), not Mason.
 return {
     {
         "neovim/nvim-lspconfig",
@@ -22,7 +22,6 @@ return {
                 "pyright",
                 "ruff",
                 "lua_ls",
-                "nil_ls",
             })
 
             vim.api.nvim_create_autocmd("LspAttach", {
