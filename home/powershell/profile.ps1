@@ -1,3 +1,6 @@
+# direnv finds its config, data and cache dirs from HOME, which Windows doesn't set.
+if (-not $env:HOME) { $env:HOME = $env:USERPROFILE }
+
 $env:EDITOR = "nvim"
 $env:VISUAL = "nvim"
 $env:PAGER = "bat --plain"
