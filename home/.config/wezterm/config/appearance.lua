@@ -1,11 +1,28 @@
+local wezterm = require("wezterm")
+
 local M = {}
+
+-- WebGpu picks DX12 on Windows, which ignores window_background_opacity.
+-- Prefer a Vulkan adapter (integrated first, since it drives the display).
+local function vulkan_adapter()
+    local fallback
+    for _, gpu in ipairs(wezterm.gui.enumerate_gpus()) do
+        if gpu.backend == "Vulkan" then
+            if gpu.device_type == "IntegratedGpu" then
+                return gpu
+            end
+            fallback = fallback or gpu
+        end
+    end
+    return fallback
+end
 
 function M.setup(config)
     config.color_scheme = "rose-pine-moon"
 
     -- The default OpenGL renderer flickers on Windows with a transparent window.
     config.front_end = "WebGpu"
-    config.webgpu_power_preference = "HighPerformance"
+    config.webgpu_preferred_adapter = vulkan_adapter()
 
     config.window_background_opacity = 0.8
     config.window_decorations = "RESIZE"
