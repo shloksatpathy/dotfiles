@@ -3,6 +3,10 @@ local M = {}
 function M.setup(config)
     config.color_scheme = "rose-pine-moon"
 
+    -- The default OpenGL renderer flickers on Windows with a transparent window.
+    config.front_end = "WebGpu"
+    config.webgpu_power_preference = "HighPerformance"
+
     config.window_background_opacity = 0.8
     config.window_decorations = "RESIZE"
 
