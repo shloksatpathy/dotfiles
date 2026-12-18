@@ -17,7 +17,7 @@ echo 'experimental-features = nix-command flakes' | sudo tee -a /etc/nix/nix.con
 sudo systemctl restart nix-daemon
 . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 
-nix run home-manager/release-26.05 -- switch --flake .#ideapad
+nix run home-manager/release-26.05 -- switch --impure --flake .#ideapad
 
 "$HOME/.nix-profile/bin/rustup" default stable
 chsh -s /usr/bin/zsh

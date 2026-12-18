@@ -190,7 +190,7 @@ Plugins live in `home/.config/nvim/lua/plugins/`, one file per concern. Leader i
 | `format.lua` | conform.nvim, formats on save; `<leader>cf` formats manually |
 | `ui.lua` | oil.nvim (`-`), gitsigns, lualine, which-key |
 
-Language servers and formatters come from Nix (`modules/packages.nix`), not Mason. Plugin versions are pinned in `home/.config/nvim/lazy-lock.json`; commit it after `:Lazy update`. The config directory is a read-only Nix store symlink, so lazy.nvim writes to the copy in the repo. Flakes only see git-tracked files, so `git add` new config files before running `home-manager switch`.
+Language servers and formatters come from Nix (`modules/packages.nix`), not Mason. Plugin versions are pinned in `home/.config/nvim/lazy-lock.json`; commit it after `:Lazy update`. The config directory is a read-only Nix store symlink, so lazy.nvim writes to the copy in the repo. Flakes only see git-tracked files, so `git add` new config files before running `make switch`.
 
 ## Desktop shortcuts
 
@@ -208,7 +208,7 @@ Put the image at `wallpapers/wallpaper.jpg` (and `git add` it). `modules/desktop
 
 ## Usage
 
-On a fresh Ubuntu 24.04 install, as the user `shlok`:
+On a fresh Ubuntu 24.04 install, as any user:
 
 ```sh
 sudo apt-get install -y git
@@ -219,7 +219,7 @@ cd ~/dotfiles
 
 `bootstrap.sh` installs Nix, WezTerm and zsh, applies the config, makes zsh the login shell and installs stable Rust. Log out and back in afterwards.
 
-The clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there. The username is set in `hosts/ideapad/home.nix`.
+The clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there. The username and home directory come from `$USER` and `$HOME`, so every build and switch needs `--impure` (the `Makefile` and `bootstrap.sh` already pass it).
 
 After the first run, the `Makefile` covers the usual commands:
 
