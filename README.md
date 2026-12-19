@@ -10,7 +10,7 @@ Personal development environment managed with Nix + Home Manager, targeting **Ub
 - **WezTerm**: modular Lua config (appearance, fonts, keys, launch)
 - **Neovim**: Lazy.nvim, Treesitter, LSP, completion, formatting, fzf-lua, Rosé Pine (moon) colorscheme
 - **Development**: gcc, CMake, Make, Python with uv, rustup, `gh`, lazygit, direnv with nix-direnv
-- **Desktop**: GNOME shortcuts, wallpaper and lock screen settings via dconf
+- **Desktop**: GNOME shortcuts, wallpaper, lock screen, a bottom dock that shows only on hover, and no desktop icons, via dconf
 - **Clipboard**: `xclip` (X11) and `wl-clipboard` (Wayland)
 - **Fonts**: Hack Nerd Font, Noto (incl. CJK and emoji)
 
@@ -23,7 +23,7 @@ modules/                 # home-manager modules
   packages.nix           # CLI packages (see below)
   fonts.nix              # Nerd Fonts + Noto fonts
   shell.nix              # zsh setup, aliases, history, Nix PATH fix
-  desktop.nix            # GNOME via dconf: keybindings, wallpaper, lock screen
+  desktop.nix            # GNOME via dconf: keybindings, wallpaper, lock screen, dock, desktop icons
   development.nix        # toolchains, gh, lazygit, direnv
   environment.nix        # EDITOR, VISUAL, PAGER, XDG
   programs/              # per-program modules

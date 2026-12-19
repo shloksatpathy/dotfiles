@@ -48,6 +48,23 @@ in
       picture-uri = wallpaper;
     };
 
+    # Ubuntu Dock: at the bottom and always hidden; it slides up only when
+    # the pointer reaches the bottom edge. Ubuntu's default pins it to the left.
+    "org/gnome/shell/extensions/dash-to-dock" = {
+      dock-position = "BOTTOM";
+      dock-fixed = false;
+      autohide = true;
+      intellihide = false;
+      extend-height = false;
+      show-trash = true;
+    };
+
+    # Keep the desktop clear: no Home or Trash icons.
+    "org/gnome/shell/extensions/ding" = {
+      show-home = false;
+      show-trash = false;
+    };
+
     # Blank the screen after 5 minutes, which then locks it.
     "org/gnome/desktop/session".idle-delay = lib.hm.gvariant.mkUint32 300;
 
