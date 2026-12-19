@@ -48,6 +48,23 @@ in
       picture-uri = wallpaper;
     };
 
+    # No Home, Trash or drive icons on the desktop.
+    "org/gnome/shell/extensions/ding" = {
+      show-home = false;
+      show-trash = false;
+      show-volumes = false;
+      show-network-volumes = false;
+    };
+
+    # Dock at the bottom, hidden until the pointer touches the screen edge.
+    # Turning off intellihide keeps it hidden even with no windows open.
+    "org/gnome/shell/extensions/dash-to-dock" = {
+      dock-position = "BOTTOM";
+      dock-fixed = false;
+      autohide = true;
+      intellihide = false;
+    };
+
     # Blank the screen after 5 minutes, which then locks it.
     "org/gnome/desktop/session".idle-delay = lib.hm.gvariant.mkUint32 300;
 
