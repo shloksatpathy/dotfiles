@@ -48,21 +48,23 @@ in
       picture-uri = wallpaper;
     };
 
-    # No Home, Trash or drive icons on the desktop.
-    "org/gnome/shell/extensions/ding" = {
-      show-home = false;
-      show-trash = false;
-      show-volumes = false;
-      show-network-volumes = false;
-    };
-
-    # Dock at the bottom, hidden until the pointer touches the screen edge.
-    # Turning off intellihide keeps it hidden even with no windows open.
+    # Ubuntu Dock: at the bottom and always hidden; it slides up only when
+    # the pointer reaches the bottom edge. Ubuntu's default pins it to the left.
     "org/gnome/shell/extensions/dash-to-dock" = {
       dock-position = "BOTTOM";
       dock-fixed = false;
       autohide = true;
       intellihide = false;
+      extend-height = false;
+      show-trash = true;
+    };
+
+    # Keep the desktop clear: no Home, Trash or drive icons.
+    "org/gnome/shell/extensions/ding" = {
+      show-home = false;
+      show-trash = false;
+      show-volumes = false;
+      show-network-volumes = false;
     };
 
     # Blank the screen after 5 minutes, which then locks it.
