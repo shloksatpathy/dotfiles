@@ -21,7 +21,7 @@ The config has only a colorscheme and Treesitter. Add each of these as a separat
 ## 3. Fill the stub modules
 - [x] **`development.nix`:** toolchains (gcc, cmake, python3 with uv, rustup or Rust, `gh`, `direnv` with `nix-direnv`, `lazygit`).
 - [x] **`environment.nix`:** `EDITOR`, `VISUAL`, `PAGER` (bat), and XDG settings.
-- [x] **`desktop.nix`:** GNOME keybindings, wallpaper and lock screen settings via dconf.
+- [x] **`desktop.nix`:** GNOME keybindings, wallpaper, lock screen, dock and desktop icon settings via dconf.
 
 ## 4. Shell and terminal polish
 - [x] Terminal multiplexing: using herdr instead of `tmux` or WezTerm keybinds.

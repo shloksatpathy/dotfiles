@@ -1,12 +1,14 @@
 # Dotfiles
 
-Personal development environment managed with Nix + Home Manager, targeting **Ubuntu 24.04 LTS** (`x86_64-linux`).
+Personal development environment managed with Nix + Home Manager, targeting **Ubuntu 24.04 LTS** (`x86_64-linux`). One config serves every machine, whatever its hostname or username.
+
+The native Windows 11 setup lives on the [`windows`](https://github.com/shloksatpathy/dotfiles/tree/windows) branch.
 
 ## Stack
 
 - **Nix / Home Manager**: `flake.nix`, pinned to `nixos-26.05` / `home-manager release-26.05`
 - **Zsh**: completion, autosuggestions, syntax highlighting, Starship prompt, zoxide, fzf
-- **Git**: identity and defaults (`main` default branch, auto-prune, auto-setup remote on push, Neovim as the commit editor)
+- **Git**: identity and defaults (`main` default branch, auto-prune, auto-setup remote on push, Neovim as the commit editor, `gh` as the GitHub credential helper)
 - **WezTerm**: modular Lua config (appearance, fonts, keys, launch)
 - **Neovim**: Lazy.nvim, Treesitter, LSP, completion, formatting, fzf-lua, Rosé Pine (moon) colorscheme
 - **Development**: gcc, CMake, Make, Python with uv, rustup, `gh`, lazygit, direnv with nix-direnv
@@ -167,7 +169,7 @@ Aliases defined in `modules/shell.nix`:
 
 `~/.npm-global/bin` is added to `PATH` for global npm installs.
 
-Nix is loaded from `.zshenv` on every zsh session. This machine's `/etc/zsh/zprofile` doesn't source `/etc/profile`, so without this step Nix would never be on `PATH`.
+Nix is loaded from `.zshenv` on every zsh session. On a machine whose `/etc/zsh/zprofile` doesn't source `/etc/profile`, Nix would otherwise never be on `PATH`.
 
 `modules/environment.nix` sets `EDITOR` and `VISUAL` to `nvim`, `PAGER` to `bat --plain`, `MANPAGER` to render man pages through `bat`, and enables XDG base directories.
 
@@ -177,6 +179,8 @@ Git aliases defined in `modules/programs/git.nix`: `st`, `co`, `br`, `lg`.
 
 - Launches `zsh -l` in a 120×32 window
 - `Alt+Enter` toggles fullscreen (default keybindings are kept)
+- Rosé Pine Moon colours, 80% opacity, no title bar, and a tab bar that shows only with more than one tab
+- Hack Nerd Font at 12.5pt
 
 ## Neovim
 
@@ -190,6 +194,8 @@ Plugins live in `home/.config/nvim/lua/plugins/`, one file per concern. Leader i
 | `format.lua` | conform.nvim, formats on save; `<leader>cf` formats manually |
 | `ui.lua` | oil.nvim (`-`), gitsigns, lualine, which-key |
 
+General keymaps are in `lua/config/keymaps.lua`: `<leader>w` saves, `<leader>q` quits and `Esc` clears search highlighting.
+
 Language servers and formatters come from Nix (`modules/packages.nix`), not Mason. Plugin versions are pinned in `home/.config/nvim/lazy-lock.json`; commit it after `:Lazy update`. The config directory is a read-only Nix store symlink, so lazy.nvim writes to the copy in the repo. Flakes only see git-tracked files, so `git add` new config files before running `make switch`.
 
 ## Desktop shortcuts
@@ -201,6 +207,13 @@ GNOME custom keybindings are declared in `modules/desktop.nix` through `dconf.se
 | `Ctrl+Alt+Space` | Launch WezTerm |
 | `Super+L` | Lock the screen (GNOME's built-in action; also locks after 5 minutes idle) |
 | `Ctrl+Shift+M` | Toggle Do Not Disturb (flips `show-banners` and WezTerm's per-app notification switch, because WezTerm toasts such as Claude Code's still showed with banners off) |
+
+## Dock and desktop icons
+
+`modules/desktop.nix` also configures two of Ubuntu's GNOME extensions:
+
+- **Dock:** at the bottom of the screen and hidden until the pointer reaches the bottom edge. It includes the trash.
+- **Desktop icons:** Home, Trash, drives and network drives are all hidden.
 
 ## Wallpaper and lock screen
 
@@ -219,9 +232,20 @@ cd ~/dotfiles
 
 `bootstrap.sh` installs Nix, WezTerm and zsh, applies the config, makes zsh the login shell and installs stable Rust. Log out and back in afterwards.
 
-The flake output is called `default` on every machine; it is not tied to the hostname. The clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there. The username and home directory come from `$USER` and `$HOME`, so every build and switch needs `--impure` (the `Makefile` and `bootstrap.sh` already pass it).
+- **Location:** the clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there.
+- **Config name:** the flake output is `default` on every machine and isn't tied to the hostname. It used to be `ideapad`, so replace `.#ideapad` with `.#default` in any command you type by hand.
+- **User:** the username and home directory come from `$USER` and `$HOME`, so every build and switch needs `--impure` (the `Makefile` and `bootstrap.sh` already pass it).
+- **Git identity:** the name and email are set in `modules/programs/git.nix`. Change them if you reuse this repo.
 
-After the first run, the `Makefile` covers the usual commands:
+To bring an existing machine up to date:
+
+```sh
+cd ~/dotfiles
+git pull
+make switch
+```
+
+The `Makefile` covers the usual commands:
 
 ```sh
 make switch   # apply the config
