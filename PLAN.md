@@ -2,7 +2,7 @@
 
 Roadmap for the dotfiles repo, ordered by value against effort.
 
-**Status:** sections 1–5 are done. The only open item is the `hosts/` split, which waits on a second machine.
+**Status:** sections 1–5 are done.
 
 ## 1. Clean up (small)
 - [x] **`terminal.nix`:** deleted the empty stub and removed it from `home.nix` and the README.
@@ -29,8 +29,8 @@ The config has only a colorscheme and Treesitter. Add each of these as a separat
 - [x] Check how `bat` and `eza` behave as `cat` and `ls` replacements in scripts and pipes. Fine in both. Fixed `PAGER` and `MANPAGER`, and removed the `grep` alias because `rg` rejects `grep` flags such as `-E`.
 
 ## 5. Repo hygiene
-- [x] Added a `.gitattributes` and a GitHub Action that runs `nix build .#homeConfigurations.ideapad.activationPackage` to catch broken commits. No `nix flake check` step, because the flake defines no `checks`.
+- [x] Added a `.gitattributes` and a GitHub Action that runs `nix build .#homeConfigurations.default.activationPackage` to catch broken commits. No `nix flake check` step, because the flake defines no `checks`.
 - [x] Added a `Makefile` with `switch`, `update` and `check` targets.
 - [x] Removed the empty `scripts/` and `lib/` directories (`wallpapers/` is used).
-- [ ] If a second machine is added, split `hosts/` into shared and per-host modules.
+- [x] Dropped the per-host `ideapad` name: every machine uses `homeConfigurations.default`. Add a `hosts/` split only if a machine needs its own settings.
 

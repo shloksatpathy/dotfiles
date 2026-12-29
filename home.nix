@@ -2,20 +2,20 @@
 
 {
  imports = [
-  ../../modules/packages.nix
-  ../../modules/fonts.nix
-  ../../modules/shell.nix
-  ../../modules/development.nix
-  ../../modules/environment.nix
-  ../../modules/desktop.nix
+  ./modules/packages.nix
+  ./modules/fonts.nix
+  ./modules/shell.nix
+  ./modules/development.nix
+  ./modules/environment.nix
+  ./modules/desktop.nix
 
-  ../../modules/programs/git.nix
-  ../../modules/programs/herdr.nix
-  ../../modules/programs/starship.nix
-  ../../modules/programs/neovim.nix
-  ../../modules/programs/fzf.nix
-  ../../modules/programs/wezterm.nix
-  ../../modules/programs/zoxide.nix
+  ./modules/programs/git.nix
+  ./modules/programs/herdr.nix
+  ./modules/programs/starship.nix
+  ./modules/programs/neovim.nix
+  ./modules/programs/fzf.nix
+  ./modules/programs/wezterm.nix
+  ./modules/programs/zoxide.nix
 ]; 
 
   # Read from the environment so the config works for any user.

@@ -17,8 +17,8 @@ Personal development environment managed with Nix + Home Manager, targeting **Ub
 ## Layout
 
 ```
-flake.nix                # entry point, defines homeConfigurations.ideapad
-hosts/ideapad/home.nix   # host config: user, stateVersion, module imports
+flake.nix                # entry point, defines homeConfigurations.default
+home.nix                 # shared by every machine: user, stateVersion, module imports
 modules/                 # home-manager modules
   packages.nix           # CLI packages (see below)
   fonts.nix              # Nerd Fonts + Noto fonts
@@ -219,7 +219,7 @@ cd ~/dotfiles
 
 `bootstrap.sh` installs Nix, WezTerm and zsh, applies the config, makes zsh the login shell and installs stable Rust. Log out and back in afterwards.
 
-The clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there. The username and home directory come from `$USER` and `$HOME`, so every build and switch needs `--impure` (the `Makefile` and `bootstrap.sh` already pass it).
+The flake output is called `default` on every machine; it is not tied to the hostname. The clone has to be at `~/dotfiles`, because lazy.nvim writes its lockfile there. The username and home directory come from `$USER` and `$HOME`, so every build and switch needs `--impure` (the `Makefile` and `bootstrap.sh` already pass it).
 
 After the first run, the `Makefile` covers the usual commands:
 

@@ -14,7 +14,7 @@
 
   outputs = { self, nixpkgs, home-manager, herdr, ... }:
   {
-    homeConfigurations.ideapad =
+    homeConfigurations.default =
       home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           system = "x86_64-linux";
@@ -24,7 +24,7 @@
         extraSpecialArgs = { inherit herdr; };
 
         modules = [
-          ./hosts/ideapad/home.nix
+          ./home.nix
         ];
       };
   };
